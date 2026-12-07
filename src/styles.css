@@ -916,3 +916,10 @@ body{margin:0}
 .lang-te .welcome{font-size:clamp(28px,1.8vw + 20px,46px)}
 .lang-te .scratch .time{font-size:clamp(26px,1vw + 22px,34px)}
 .lang-te .footer-names{text-transform:none}
+
+/* Telugu dates: the digits come from Ramaraja too (same typeface as the month), full-height and clear */
+@font-face{font-family:'Te Digits';src:url(/fonts/ramaraja-latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039}
+.lang-te .date{font-family:'Te Digits','Cormorant Garamond',serif}
+/* Telugu section headings (శుభ వివాహం / రిసెప్షన్): taller line so conjuncts below the letters aren't cut off,
+   no negative margin (letter-spacing is off in Telugu) and a little room from the ornaments */
+.lang-te .ev-label span{line-height:1.6;margin-right:0;padding:0 .2em;white-space:nowrap}
