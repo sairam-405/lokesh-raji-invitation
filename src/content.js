@@ -2,10 +2,10 @@
 export const content = {
   // COLOUR THEME — change this ONE word to switch the look of the whole site:
   //   "rose-light" = soft blush page, berry-rose card with rose-gold (lighter glossy look)
-  //   "rose"       = wine / plum with rose-gold (softened dark look)
+  //   "rose"       = dark wine / plum with rose-gold
   //   "royal"      = deep sapphire blue with gold (royal look)
   //   "classic"    = white & gold (original look)
-  theme: "royal",
+  theme: "rose",
 
   // Countdown timer target (ISO date-time with timezone). Change this ONE line to move the timer.
   countdown: { target: "2026-12-24T03:18:00+05:30" },
@@ -30,13 +30,14 @@ export const content = {
     invited: "✦ YOU ARE INVITED ✦",
     and: "AND",
     knot: "ARE TYING THE KNOT",
+    couplePhoto: "/images/couple.jpg",   // combined photo shown behind the groom & bride details
     groom: {
-      initial: "", photo: "/images/groom.jpeg", role: "THE GROOM",
+      role: "THE GROOM",
       name: "Chi. Thotakura Lokesh", rel: "S/O",
       parents: ["Sri Thotakura Srinivas", "& Smt. Thotakura Subba Laxmi"],
     },
     bride: {
-      initial: "", photo: "/images/bride.jpeg", role: "THE BRIDE",
+      role: "THE BRIDE",
       name: "Chi. La. Sow. Korla Raji", rel: "D/O",
       parents: ["Sri Korla Veera Venkata Satyanarayana", "& Smt. Korla Durga Bhavani"],
     },

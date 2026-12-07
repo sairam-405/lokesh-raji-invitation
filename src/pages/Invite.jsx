@@ -90,14 +90,27 @@ function EventTime({ e }) {
   );
 }
 
-function Person({ p }) {
+function Side({ p }) {
   return (
-    <div className="person">
-      <div className="avatar" style={{ backgroundImage: `url(${p.photo})` }}>{p.initial}</div>
-      <div className="role">{p.role}</div>
-      <div className="pname">{p.name}</div>
-      <div className="role">{p.rel}</div>
-      <div className="parents">{p.parents[0]}<br />{p.parents[1]}</div>
+    <div className="cp-side">
+      <div className="cp-role">{p.role}</div>
+      <div className="cp-name">{p.name}</div>
+      <div className="cp-rel">{p.rel}</div>
+      <div className="cp-parents">{p.parents[0]}<br />{p.parents[1]}</div>
+    </div>
+  );
+}
+
+// Couple photo panel: one combined photo in the background, groom & bride details side by side over it
+function Couple({ photo, groom, bride }) {
+  return (
+    <div className="couple">
+      <div className="cp-photo" style={{ "--img": `url(${photo})` }} />
+      <div className="cp-info">
+        <Side p={groom} />
+        <div className="cp-mid"><span>&amp;</span></div>
+        <Side p={bride} />
+      </div>
     </div>
   );
 }
@@ -171,7 +184,7 @@ export default function Invite() {
         <div className="big">{c.welcome.bride}</div>
         <div className="knot">{i.knot}</div>
 
-        <div className="pair"><Person p={i.groom} /><Person p={i.bride} /></div>
+        <Couple photo={i.couplePhoto} groom={i.groom} bride={i.bride} />
 
         <div className="rule" />
         <EventTitle icon="rings" label={i.marriageLabel} />

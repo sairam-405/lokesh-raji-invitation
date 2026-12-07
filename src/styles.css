@@ -386,9 +386,9 @@ body{margin:0}
     background:
       radial-gradient(120% 60% at 50% 0%,rgba(255,170,200,.22),transparent 60%),
       radial-gradient(80% 50% at 100% 100%,rgba(120,60,200,.28),transparent 70%),
-      linear-gradient(160deg,#6e1d48 0%,#8c2a5a 38%,#63235e 72%,#46194e 100%);
+      linear-gradient(160deg,#4a0f2c 0%,#6b1640 38%,#3b0d3d 72%,#1f0a2e 100%);
     border:1px solid rgba(255,255,255,.18);
-    box-shadow:0 30px 80px rgba(20,0,20,.4),0 0 0 1px rgba(246,201,184,.16),0 0 60px rgba(214,60,130,.22),
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(246,201,184,.12),0 0 60px rgba(194,24,91,.18),
       inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 60px rgba(0,0,0,.25);
     color:var(--blush)}
   .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -452,17 +452,17 @@ body{margin:0}
   /* --- rest of the invite page --- */
   .page{color:#f3d3de;
     background:
-      radial-gradient(60% 40% at 15% 10%,rgba(214,60,130,.28),transparent 70%),
-      radial-gradient(50% 35% at 90% 45%,rgba(140,80,210,.22),transparent 70%),
-      radial-gradient(60% 40% at 20% 90%,rgba(246,201,184,.14),transparent 70%),
-      linear-gradient(180deg,#3c1436 0%,#4c1a44 45%,#3a1538 100%)}
+      radial-gradient(60% 40% at 15% 10%,rgba(194,24,91,.22),transparent 70%),
+      radial-gradient(50% 35% at 90% 45%,rgba(120,60,200,.18),transparent 70%),
+      radial-gradient(60% 40% at 20% 90%,rgba(246,201,184,.10),transparent 70%),
+      linear-gradient(180deg,#1d0718 0%,#2a0a24 45%,#1a0820 100%)}
   .petal{opacity:.35;background:linear-gradient(135deg,#ffd6e0,#f4a6bf)}
   .shower .pt{box-shadow:inset -2px -2px 4px rgba(0,0,0,.12),0 2px 6px rgba(140,30,80,.25)}
   .shower svg{filter:drop-shadow(0 2px 4px rgba(140,30,80,.3))}
 
   .scratch,.cell,.venue-card{
-    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
-    border:1px solid rgba(246,201,184,.32);
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid rgba(246,201,184,.28);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.35)}
   .sec .c-eyebrow,.venue-card .c-eyebrow{color:#d9a9bd}
@@ -489,23 +489,23 @@ body{margin:0}
   .thanks-sub{color:#d9a9bd}
   .footer-names{background:linear-gradient(90deg,#f6c9b8,#fff4ee,#f4a9c0,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  .dock{background:rgba(74,26,66,.75);border:1px solid rgba(246,201,184,.3);
+  .dock{background:rgba(42,10,36,.72);border:1px solid rgba(246,201,184,.3);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .dock button{color:#f6c9b8}
   .dock .on{color:#4a0f2c;background:linear-gradient(135deg,#f6c9b8,#f4a9c0)}
-  .sound{background:rgba(74,26,66,.78);border-color:rgba(246,201,184,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sound{background:rgba(42,10,36,.75);border-color:rgba(246,201,184,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
   /* --- welcome screen (colours only; animations unchanged) --- */
   .scene{background:
     radial-gradient(70% 45% at 20% 15%,rgba(194,24,91,.18),transparent 70%),
     radial-gradient(60% 40% at 85% 25%,rgba(120,60,200,.16),transparent 70%),
-    linear-gradient(#36122f,#4a1a42 60%,#2a0e2a)}
-  .scene.lit .photo{filter:sepia(.4) saturate(1.15) hue-rotate(-30deg) brightness(.8) contrast(1.04)}
+    linear-gradient(#1d0718,#2a0a24 60%,#14061a)}
+  .scene.lit .photo{filter:sepia(.4) saturate(1.15) hue-rotate(-30deg) brightness(.68) contrast(1.05)}
   .glow{background:radial-gradient(ellipse at 50% 75%,rgba(244,169,192,.5),rgba(110,25,70,.38) 55%,transparent 80%)}
   .moon{background:#4a3048}
   .scene.lit .moon{background:#fff0ee;box-shadow:0 0 50px 12px rgba(255,200,215,.45)}
   .star{background:#f3d3de}
-  .pill{background:rgba(74,26,66,.6);border:1px solid rgba(246,201,184,.45);color:#f6c9b8;
+  .pill{background:rgba(42,10,36,.6);border:1px solid rgba(246,201,184,.45);color:#f6c9b8;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
   .welcome{color:#ffe3d6}
   .sub{color:#f3d3de}
@@ -544,8 +544,8 @@ body{margin:0}
   .lantern{background:linear-gradient(#ffe0e6,#e5799b);box-shadow:0 0 14px rgba(244,140,175,.9)}
   .ripple{fill:#b48aa8}
   .lit .ripple{fill:#f4a9c0;opacity:.35}
-  .water{background:linear-gradient(#36122f,#200b24)}
-  .lit .water{background:linear-gradient(#44173c,#260e2a)}
+  .water{background:linear-gradient(#24081f,#12051a)}
+  .lit .water{background:linear-gradient(#2a0b26,#130618)}
 
   @media(max-width:700px){.card{padding:8px;border-radius:22px}.card-in{border-radius:16px}}
 }
@@ -826,3 +826,59 @@ body{margin:0}
 }
 /* royal: moonlit-blue photo tone on the welcome screen */
 .theme-royal .scene.lit .photo{filter:sepia(.35) hue-rotate(185deg) saturate(1.35) brightness(.78) contrast(1.05)}
+
+/* ---------- v19: couple photo panel (one combined photo behind groom & bride details) ---------- */
+.couple{--cp-shade:38,24,10;--cp-acc:#e8c868;--cp-acc2:#fff3c4;
+  position:relative;overflow:hidden;isolation:isolate;border-radius:24px;margin:8px auto 0;
+  min-height:720px;display:flex;align-items:flex-end;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.cp-photo{position:absolute;inset:0;z-index:-2;background:var(--img) 50% 68%/cover no-repeat;
+  transform-origin:55% 45%;animation:cp-zoom 22s ease-in-out infinite alternate}
+/* fade the lower part into the theme colour so the text reads clearly */
+.couple::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(var(--cp-shade),.25) 0%,rgba(var(--cp-shade),0) 16%,rgba(var(--cp-shade),0) 56%,
+      rgba(var(--cp-shade),.6) 69%,rgba(var(--cp-shade),.92) 82%,rgba(var(--cp-shade),.98) 100%)}
+/* thin inner frame + glossy sheen */
+.couple::after{content:"";position:absolute;inset:10px;border-radius:17px;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--cp-acc) 55%,transparent);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.04)}
+@keyframes cp-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.cp-photo{animation:none}}
+
+.cp-info{position:relative;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;
+  gap:14px;padding:0 26px 30px;text-align:center;color:#fff}
+.cp-side{min-width:0}
+.cp-role{font:600 11px 'Montserrat',sans-serif;letter-spacing:.26em;color:var(--cp-acc)}
+.cp-name{font:600 23px/1.25 'Cormorant Garamond',serif;margin:8px 0 6px;
+  background:linear-gradient(100deg,var(--cp-acc),var(--cp-acc2) 50%,var(--cp-acc));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.cp-rel{font:500 10px 'Montserrat',sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.72)}
+.cp-parents{font:500 16px/1.45 'Cormorant Garamond',serif;color:rgba(255,255,255,.94);margin-top:6px;
+  text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cp-mid{align-self:stretch;display:flex;flex-direction:column;align-items:center;padding-top:2px}
+.cp-mid::before,.cp-mid::after{content:"";width:1px;flex:1;
+  background:linear-gradient(180deg,transparent,var(--cp-acc),transparent)}
+.cp-mid span{display:grid;place-items:center;width:40px;height:40px;margin:6px 0;border-radius:50%;
+  font:400 26px/1 'Great Vibes',cursive;color:var(--cp-acc2);
+  border:1px solid var(--cp-acc);background:rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  box-shadow:0 0 18px color-mix(in srgb,var(--cp-acc) 45%,transparent)}
+
+@media (max-width:600px){
+  .couple{min-height:660px;border-radius:20px}
+  .couple::after{inset:8px;border-radius:14px}
+  .cp-photo{background-position:52% 50%}
+  .cp-info{gap:8px;padding:0 14px 22px}
+  .cp-role{font-size:9px;letter-spacing:.2em}
+  .cp-name{font-size:18px}
+  .cp-rel{font-size:9px}
+  .cp-parents{font-size:13.5px;line-height:1.4}
+  .cp-mid span{width:32px;height:32px;font-size:21px}
+}
+
+.theme-rose .couple{--cp-shade:42,10,36;--cp-acc:#f6c9b8;--cp-acc2:#fff4ee}
+.theme-rose-light .couple{--cp-shade:92,20,58;--cp-acc:#ffd3c4;--cp-acc2:#fff6f2}
+.theme-royal .couple{--cp-shade:10,22,62;--cp-acc:#f3d58a;--cp-acc2:#fff6c4}
