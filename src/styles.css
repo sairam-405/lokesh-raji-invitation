@@ -551,3 +551,13 @@ body{margin:0}
 }
 @keyframes medal-rose{50%{box-shadow:0 0 0 4px rgba(246,201,184,.22),0 0 0 11px rgba(246,201,184,.1),
   0 10px 34px rgba(244,169,192,.7),inset 0 -3px 6px rgba(120,20,60,.25)}}
+
+/* ===== v14: train runs between measured edges at a steady speed (values set in Bridge.jsx) ===== */
+@keyframes drive{from{transform:translateX(var(--from,-720px))}to{transform:translateX(var(--to,1650px))}}
+
+/* ===== v15: lighter see-through steel truss + deck lights ===== */
+.bridge .zig{stroke-width:1.6;stroke-linejoin:round;opacity:.8}
+.bridge .dot{fill:#53647d;transition:fill 1s}
+.lit .bridge .dot{fill:#fff2c0;filter:drop-shadow(0 0 3px #ffd36b);transition-delay:var(--d,0s)}
+.theme-rose .bridge .dot{fill:#6e5470}
+.theme-rose .lit .bridge .dot{fill:#ffe8ee;filter:drop-shadow(0 0 3px #f4a9c0)}
