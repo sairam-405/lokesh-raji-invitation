@@ -1,3 +1,10 @@
+import { content } from "../content.js";
+
+// Lamp-light colours follow the colour theme in content.js
+const ROSE = content.theme === "rose";
+const CONE = ROSE ? "#ffd9cf" : "#ffe28a";
+const HALO = ROSE ? "#ffe8ee" : "#fff3b0";
+
 export function Truss() {
   // Steel truss bridge silhouette (fallback if /images/bridge-bg.jpg is missing)
   const N = 16;
@@ -34,12 +41,12 @@ export default function Bridge() {
     <svg className="bridge" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe28a" stopOpacity=".75" />
-          <stop offset="1" stopColor="#ffe28a" stopOpacity=".05" />
+          <stop offset="0" stopColor={CONE} stopOpacity=".75" />
+          <stop offset="1" stopColor={CONE} stopOpacity=".05" />
         </linearGradient>
         <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#fff3b0" stopOpacity=".9" />
-          <stop offset="1" stopColor="#fff3b0" stopOpacity="0" />
+          <stop offset="0" stopColor={HALO} stopOpacity=".9" />
+          <stop offset="1" stopColor={HALO} stopOpacity="0" />
         </linearGradient>
       </defs>
 

@@ -1,10 +1,15 @@
 // Edit every piece of text, date, link and photo path here.
 export const content = {
+  // COLOUR THEME — change this ONE word to switch the look of the whole site:
+  //   "rose"    = wine / plum with rose-gold (new glossy look)
+  //   "classic" = white & gold (original look)
+  theme: "rose",
+
   // Countdown timer target (ISO date-time with timezone). Change this ONE line to move the timer.
   countdown: { target: "2026-12-24T03:18:00+05:30" },
   mapsUrl: "https://maps.app.goo.gl/xsJLU4nLSn8tpSXi8",
   receptionMapsUrl: "https://maps.app.goo.gl/sfgd3bta7ncGgeJe7?g_st=iw",
-  assets: { bridgePhoto: "/images/bridge-bg.png", music: "/audio/music.mp3", ganesh: "images/ganesh.png" },
+  assets: { bridgePhoto: "/images/bridge-bg.png", music: "/audio/music.mp3", ganesh: "/images/ganesh.png" },
 
   welcome: {
     pill: "💡 Tap to switch on the bridge lights",
@@ -34,14 +39,14 @@ export const content = {
       parents: ["Sri Korla Veera Venkata Satyanarayana", "& Smt. Korla Durga Bhavani"],
     },
     marriageLabel: "MARRIAGE",
-    date: "Thursday, December 24, 2026",
+    date: "Wednesday Night,\n23rd December 2026",
     events: [
-      { title: "Muhurtham", time: "03:18 AM (Early hours of Thursday, Dec 24)" },
+      { title: "Muhurtham", time: "3:18 AM", note: "Early hours of Thursday, 24th December" },
     ],
     receptionLabel: "RECEPTION",
-    receptionDate: "Friday, December 25, 2026",
+    receptionDate: "Friday, 25th December 2026",
     receptionEvents: [
-      { title: "", time: "10:00 AM Onwards" },
+      { title: "Lunch & Reception", time: "10:00 AM", note: "Onwards" },
     ],
     venueLabel: "VENUE",
     venueName: ["Sri Prasanna Vighneshwara Function Hall", "Ramachandrapuram."],
@@ -52,8 +57,8 @@ export const content = {
     eyebrow: "Interactive reveal",
     title: "Scratch to Unlock the Muhurtham Time",
     label: "MUHURTHAM",
-    time: "03:18 AM",
-    note: "(Early hours of Thursday, Dec 24)",
+    time: "3:18 AM",
+    note: "23rd Dec Night · Early hours of 24th Dec",
     cover: "✨ SCRATCH TO REVEAL ✨",
     hint: "Rub gently with your finger",
   },
@@ -62,7 +67,7 @@ export const content = {
     eyebrow: "Wedding venue & directions",
     title: "Sri Prasanna Vighneshwara Function Hall",
     address: "Kakinada Road, Ramachandrapuram, Andhra Pradesh",
-    times: "Muhurtham: 3:18 AM (Early hours of Thursday, Dec 24)",
+    times: "Muhurtham: 3:18 AM · 23rd Dec Night (Early hours of Thursday, 24th Dec)",
     mapsLabel: "📍 Open in Google Maps",
     calendarLabel: "📅 Save to calendar",
     calendar: {
@@ -70,7 +75,7 @@ export const content = {
       durationHours: 3,
       summary: "Lokesh & Raji Wedding",
       location: "Sri Prasanna Vighneshwara Function Hall, Kakinada Road, Ramachandrapuram",
-      description: "Muhurtham 3:18 AM on Dec 24.",
+      description: "Muhurtham 3:18 AM, 23rd Dec night (early hours of 24th Dec).",
     },
   },
 
@@ -78,15 +83,15 @@ export const content = {
     eyebrow: "Reception venue & directions",
     title: "Chamber of Commerce Trust",
     address: "Gowthami Ghat Rd, Tyagaraja Nagar, Rajamahendravaram, Andhra Pradesh",
-    times: "Lunch & Reception: Dec 24, 10:00 AM onwards",
+    times: "Lunch & Reception: 25th Dec, 10:00 AM onwards",
     mapsLabel: "📍 Open in Google Maps",
     calendarLabel: "📅 Save to calendar",
     calendar: {
-      start: "2026-12-25T010:00:00+05:30",
+      start: "2026-12-25T10:00:00+05:30",
       durationHours: 3,
-      summary: "Lokesh & Raji Wedding",
+      summary: "Lokesh & Raji Reception",
       location: "Chamber of Commerce Trust, Gowthami Ghat Rd, Rajahmundry",
-      description: "Lunch & Reception 10:00 AM.",
+      description: "Lunch & Reception, 25th Dec, 10:00 AM onwards.",
     },
   },
 
@@ -99,7 +104,7 @@ export const content = {
     footer: "Lokesh & Raji",
     share: {
       title: "Lokesh & Raji | Wedding Invitation",
-      text: "You are invited to the wedding of Lokesh & Raji on Dec 3, 2026 at J.K. Gardens, Rajahmundry.",
+      text: "You are invited to the wedding of Lokesh & Raji on the night of 23rd Dec 2026 (Muhurtham 3:18 AM, early hours of 24th Dec) at Sri Prasanna Vighneshwara Function Hall, Ramachandrapuram.",
     },
   },
 

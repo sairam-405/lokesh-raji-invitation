@@ -11,9 +11,11 @@ export default function Scratch() {
     const { width: w, height: h } = c.getBoundingClientRect();
     c.width = w; c.height = h;
     const g = ctx.createLinearGradient(0, 0, w, h);
-    ["#c9a85c", "#f6e7a3", "#d4af37", "#fff6c4", "#b8892a"].forEach((s, i) => g.addColorStop(i / 4, s));
+    const rose = content.theme === "rose";
+    (rose ? ["#e8a9a0", "#ffe3d6", "#f6c9b8", "#fff4ee", "#d98f9f"] : ["#c9a85c", "#f6e7a3", "#d4af37", "#fff6c4", "#b8892a"])
+      .forEach((s, i) => g.addColorStop(i / 4, s));
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#2a2622"; ctx.textAlign = "center";
+    ctx.fillStyle = rose ? "#5b1236" : "#2a2622"; ctx.textAlign = "center";
     ctx.font = "600 17px Montserrat, sans-serif";
     ctx.fillText(content.reveal.cover, w / 2, h / 2 - 2);
     ctx.font = "13px Montserrat, sans-serif";

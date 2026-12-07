@@ -292,3 +292,262 @@ body{margin:0}
 .dock{width:max-content;max-width:calc(100vw - 24px)}
 .dock button{white-space:nowrap}
 @media(max-width:700px){.moon{top:clamp(250px,33vh,300px);right:8%}}
+
+
+/* =====================================================================
+   THEMES — switch in src/content.js:  theme: "rose"  or  theme: "classic"
+   - Shared section: layout / animations used by both themes (classic gold colours by default)
+   - .theme-rose section: wine / plum + rose-gold colours (only applied when theme is "rose")
+   ===================================================================== */
+
+/* ---------- Shared (both themes) ---------- */
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+@keyframes shine{to{background-position:200% center}}
+
+/* names in script font */
+.card .big{font:400 clamp(60px,5.5vw + 38px,98px)/1.15 'Great Vibes',cursive}
+@media(max-width:700px){.card .big{font-size:64px}}
+
+/* Ganesh (classic: original image) */
+.ganesh-wrap{width:max-content;margin:0 auto 14px}
+.card .ganesh{width:clamp(92px,4vw + 76px,118px);height:clamp(92px,4vw + 76px,118px);margin:0;border-radius:0;
+  background:var(--img) center/contain no-repeat}
+
+/* Marriage / Reception headings: medallion icon + ornamented label */
+.ev-title{position:relative;margin-top:36px;padding-top:30px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ev-title:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,#e3d3ac,transparent)}
+.card .rule + .ev-title{margin-top:0;padding-top:4px}
+.card .rule + .ev-title:before{display:none}
+.ev-medal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#5a3d12;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.7),transparent 45%),
+    linear-gradient(140deg,#fff6c4,#f3d9a4 35%,#d4af37 70%,#a47c3f);
+  box-shadow:0 0 0 4px rgba(212,175,55,.18),0 0 0 9px rgba(212,175,55,.08),
+    0 10px 26px rgba(164,124,63,.35),inset 0 -3px 6px rgba(90,60,20,.25);
+  animation:medal 3.2s ease-in-out infinite}
+.ev-medal svg{width:36px;height:36px}
+@keyframes medal{50%{box-shadow:0 0 0 4px rgba(212,175,55,.24),0 0 0 11px rgba(212,175,55,.12),
+  0 10px 34px rgba(212,175,55,.55),inset 0 -3px 6px rgba(90,60,20,.25)}}
+.ev-label{display:flex;align-items:center;gap:12px}
+.ev-label span{font:600 clamp(24px,1.2vw + 19px,32px)/1 'Cormorant Garamond',serif;letter-spacing:.3em;margin-right:-.3em;color:var(--gold)}
+.orn{position:relative;display:block;width:clamp(26px,6vw,70px);height:1px}
+.orn.l{background:linear-gradient(90deg,transparent,var(--gold2))}
+.orn.r{background:linear-gradient(90deg,var(--gold2),transparent)}
+.orn:after{content:"";position:absolute;top:-3px;width:7px;height:7px;background:var(--gold2);transform:rotate(45deg)}
+.orn.l:after{right:-2px}.orn.r:after{left:-2px}
+
+/* dates: "Wednesday Night," on its own line */
+.card .ev-title + .date{margin-top:12px}
+.card .date{text-transform:none;letter-spacing:.05em;font-weight:600;white-space:pre-line;line-height:1.3}
+
+/* clear timings: big badge + clean digits */
+.page{font-variant-numeric:lining-nums}
+.card .ev h4{margin-top:16px;letter-spacing:.24em}
+.ev-time{display:inline-flex;align-items:center;gap:10px;margin:10px auto 8px;padding:10px 26px 10px 20px;border-radius:999px;
+  font:700 clamp(24px,1vw + 21px,32px)/1 'Montserrat',sans-serif;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(135deg,#c4a05c,#a47c3f 60%,#8c6a3a);
+  box-shadow:0 8px 24px rgba(164,124,63,.35),0 0 0 4px rgba(212,175,55,.14),inset 0 1px 0 rgba(255,255,255,.6)}
+.ev-time svg{width:.85em;height:.85em;flex:none}
+.card .ev p{font:500 clamp(14px,.3vw + 13px,17px)/1.4 'Montserrat',sans-serif;letter-spacing:.02em}
+.scratch .time{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.02em}
+.cell b{font-family:'Montserrat',sans-serif;font-weight:600}
+.vc-times{font-size:clamp(14px,.3vw + 13px,16px);font-weight:600;line-height:1.6}
+
+/* blessing shower: petals & flowers that sway and flutter (colours set in Invite.jsx per theme) */
+.shower{perspective:600px}
+.shower i{position:absolute;top:-50px;display:block;border-radius:0;background:none;opacity:0;
+  animation:bl-fall cubic-bezier(.35,.1,.55,1) both}
+@keyframes bl-fall{
+  0%{opacity:0;transform:translate3d(0,0,0)}
+  8%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--x),110vh,0)}}
+.shower b{display:block;animation:bl-sway ease-in-out infinite alternate}
+@keyframes bl-sway{from{transform:translateX(calc(var(--a) * -1)) rotate(-30deg)}to{transform:translateX(var(--a)) rotate(30deg)}}
+.shower span{display:block;transform-style:preserve-3d;animation:bl-flutter linear infinite}
+@keyframes bl-flutter{to{transform:rotate3d(1,.6,.2,360deg)}}
+.shower .pt{display:block;border-radius:0 80% 0 80%;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.85),transparent 35%),
+    linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:inset -2px -2px 4px rgba(0,0,0,.12),0 2px 6px rgba(120,80,30,.25)}
+.shower svg{filter:drop-shadow(0 2px 4px rgba(120,80,30,.3))}
+
+/* ambient background petals */
+.petal{width:12px;height:15px;border-radius:0 80% 0 80%;opacity:.55;background:linear-gradient(135deg,#f3e2b0,#e8c868)}
+
+
+/* ---------- Theme: rose (wine / plum + rose-gold glass) ---------- */
+.theme-rose {
+
+  /* --- invitation card --- */
+  .card{
+    --rg:#f6c9b8; --rg2:#ffe3d6; --blush:#f3d3de; --muted:#d9a9bd; --line:rgba(246,201,184,.35);
+    border-radius:28px;padding:14px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(120% 60% at 50% 0%,rgba(255,170,200,.22),transparent 60%),
+      radial-gradient(80% 50% at 100% 100%,rgba(120,60,200,.28),transparent 70%),
+      linear-gradient(160deg,#4a0f2c 0%,#6b1640 38%,#3b0d3d 72%,#1f0a2e 100%);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(246,201,184,.12),0 0 60px rgba(194,24,91,.18),
+      inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 60px rgba(0,0,0,.25);
+    color:var(--blush)}
+  .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,transparent 45%)}
+  .card::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;z-index:2;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+    transform:rotate(20deg);animation:sheen 7s ease-in-out infinite}
+  .card-in{border:1px solid var(--line);border-radius:20px;position:relative;
+    box-shadow:inset 0 0 0 5px rgba(255,255,255,.03),inset 0 0 0 6px rgba(246,201,184,.18)}
+
+  .card .c-eyebrow{color:var(--muted)}
+  .card .c-it{color:var(--rg2)}
+  .card .invited{color:var(--rg);text-shadow:0 0 18px rgba(246,201,184,.45)}
+  .card .knot{color:var(--blush)}
+  .card .and{color:var(--muted)}
+  .card .and:before,.card .and:after{background:linear-gradient(90deg,transparent,var(--rg),transparent)}
+  .card .big{background:linear-gradient(100deg,#f6c9b8 0%,#fff4ee 25%,#f4a9c0 50%,#fff4ee 75%,#f6c9b8 100%);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(255,160,190,.35));animation:shine 6s linear infinite}
+
+  .card .person{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.2);border-radius:22px;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px rgba(0,0,0,.25)}
+  .card .avatar{border:3px solid var(--rg);box-shadow:0 0 0 5px rgba(246,201,184,.18),0 0 28px rgba(255,170,200,.45)}
+  .card .role{color:var(--muted)}
+  .card .pname{color:var(--rg2)}
+  .card .parents{color:var(--blush)}
+
+  .card .rule{background:linear-gradient(90deg,transparent,var(--rg),transparent)}
+  .card .date{background:linear-gradient(90deg,#f6c9b8,#fff4ee,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card .ev h4{color:var(--blush)}
+  .card .ev p{color:#f3d3de}
+  .card .venue{color:var(--muted)}
+  .card .vname{color:var(--rg2)}
+
+  /* rose-gold Ganesh (image used as a mask over a shimmering gradient) */
+  .ganesh-wrap{filter:drop-shadow(0 0 12px rgba(255,190,200,.55))}
+  .card .ganesh{
+    background:linear-gradient(120deg,#f6c9b8 0%,#ffe3d6 22%,#fff6f0 38%,#f4a9c0 58%,#ffe3d6 78%,#f6c9b8 100%);
+    background-size:220% 100%;animation:shine 7s linear infinite;
+    -webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
+
+  /* headings + time badges */
+  .ev-title:before{background:linear-gradient(90deg,transparent,rgba(246,201,184,.4),transparent)}
+  .ev-medal{color:#4a0f2c;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.65),transparent 45%),
+      linear-gradient(140deg,#ffe3d6,#f6c9b8 35%,#f4a9c0 70%,#d77a98);
+    box-shadow:0 0 0 4px rgba(246,201,184,.16),0 0 0 9px rgba(246,201,184,.07),
+      0 10px 26px rgba(244,169,192,.45),inset 0 -3px 6px rgba(120,20,60,.25);
+    animation-name:medal-rose}
+  .ev-label span{background:linear-gradient(90deg,#f6c9b8,#fff6f0,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 10px rgba(246,201,184,.35))}
+  .orn.l{background:linear-gradient(90deg,transparent,#f6c9b8)}
+  .orn.r{background:linear-gradient(90deg,#f6c9b8,transparent)}
+  .orn:after{background:#f6c9b8;box-shadow:0 0 8px rgba(246,201,184,.8)}
+  .ev-time{color:#4a0f2c;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(135deg,#ffe3d6,#f6c9b8 40%,#f4a9c0);
+    box-shadow:0 8px 24px rgba(244,169,192,.4),0 0 0 4px rgba(246,201,184,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+
+  /* --- rest of the invite page --- */
+  .page{color:#f3d3de;
+    background:
+      radial-gradient(60% 40% at 15% 10%,rgba(194,24,91,.22),transparent 70%),
+      radial-gradient(50% 35% at 90% 45%,rgba(120,60,200,.18),transparent 70%),
+      radial-gradient(60% 40% at 20% 90%,rgba(246,201,184,.10),transparent 70%),
+      linear-gradient(180deg,#1d0718 0%,#2a0a24 45%,#1a0820 100%)}
+  .petal{opacity:.35;background:linear-gradient(135deg,#ffd6e0,#f4a6bf)}
+  .shower .pt{box-shadow:inset -2px -2px 4px rgba(0,0,0,.12),0 2px 6px rgba(140,30,80,.25)}
+  .shower svg{filter:drop-shadow(0 2px 4px rgba(140,30,80,.3))}
+
+  .scratch,.cell,.venue-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    border:1px solid rgba(246,201,184,.28);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.35)}
+  .sec .c-eyebrow,.venue-card .c-eyebrow{color:#d9a9bd}
+  .sec h2{color:#ffe3d6}
+  .scratch{border-radius:22px}
+  .scratch .lbl{color:#d9a9bd}
+  .scratch .time{background:linear-gradient(90deg,#f6c9b8,#fff4ee,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .scratch .note{color:#f3d3de}
+  .cell{border-radius:16px}
+  .cell b{color:#ffe3d6}
+  .cell span{color:#d9a9bd}
+  .venue-card{border-radius:26px;max-width:720px}
+  .vc-title{color:#ffe3d6}
+  .vc-addr{color:#d9a9bd}
+  .vc-times{color:#f6c9b8}
+
+  .btn{color:#ffe3d6;border:1px solid rgba(246,201,184,.6);background:rgba(255,255,255,.06);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.solid,.btn.grad{color:#4a0f2c;border-color:transparent;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(135deg,#f6c9b8,#f4a9c0 60%,#e58fa8);
+    box-shadow:0 8px 22px rgba(244,169,192,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+  .btn.white{color:#ffe3d6;background:rgba(255,255,255,.08);border-color:rgba(246,201,184,.6)}
+  .thanks{color:#ffe3d6}
+  .thanks-sub{color:#d9a9bd}
+  .footer-names{background:linear-gradient(90deg,#f6c9b8,#fff4ee,#f4a9c0,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .dock{background:rgba(42,10,36,.72);border:1px solid rgba(246,201,184,.3);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .dock button{color:#f6c9b8}
+  .dock .on{color:#4a0f2c;background:linear-gradient(135deg,#f6c9b8,#f4a9c0)}
+  .sound{background:rgba(42,10,36,.75);border-color:rgba(246,201,184,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+  /* --- welcome screen (colours only; animations unchanged) --- */
+  .scene{background:
+    radial-gradient(70% 45% at 20% 15%,rgba(194,24,91,.18),transparent 70%),
+    radial-gradient(60% 40% at 85% 25%,rgba(120,60,200,.16),transparent 70%),
+    linear-gradient(#1d0718,#2a0a24 60%,#14061a)}
+  .scene.lit .photo{filter:sepia(.4) saturate(1.15) hue-rotate(-30deg) brightness(.68) contrast(1.05)}
+  .glow{background:radial-gradient(ellipse at 50% 75%,rgba(244,169,192,.5),rgba(110,25,70,.38) 55%,transparent 80%)}
+  .moon{background:#4a3048}
+  .scene.lit .moon{background:#fff0ee;box-shadow:0 0 50px 12px rgba(255,200,215,.45)}
+  .star{background:#f3d3de}
+  .pill{background:rgba(42,10,36,.6);border:1px solid rgba(246,201,184,.45);color:#f6c9b8;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .welcome{color:#ffe3d6}
+  .sub{color:#f3d3de}
+  .eyebrow{color:#f6c9b8}
+  .names{text-shadow:none;
+    background:linear-gradient(100deg,#f6c9b8 0%,#fff4ee 25%,#f4a9c0 50%,#fff4ee 75%,#f6c9b8 100%);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));animation:shine 6s linear infinite}
+  .names i{color:inherit}
+  .open{color:#4a0f2c;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(135deg,#ffe3d6,#f6c9b8 40%,#f4a9c0);
+    box-shadow:0 0 40px rgba(244,169,192,.6),inset 0 1px 0 rgba(255,255,255,.8)}
+
+  .bridge .arch,.bridge .arch2{stroke:#6e5470}
+  .bridge .pole{stroke:#6e5470}
+  .bridge .bulb{stroke:#6e5470;fill:#6e5470}
+  .bridge .cable line{stroke:#7a5f7c}
+  .bridge .cable circle{fill:#7a5f7c}
+  .bridge .deck{fill:#3a1a35}
+  .bridge .deck-top{fill:#6e5470}
+  .bridge .pier{fill:#3e1f3a}
+  .bridge .zig{stroke:#7a5a80}
+  .bridge .rail{fill:#4a2a45}
+  .bridge .coach{fill:#2a0f26;stroke:#f6c9b8}
+  .bridge .halo{fill:#ffc9d6}
+  .bridge .win{fill:#ffd9cf}
+  .lit .bridge .arch{stroke:#f6c9b8}
+  .lit .bridge .arch2{stroke:#f4a9c0}
+  .lit .bridge .pole{stroke:#f4efe2}
+  .lit .bridge .bulb{fill:#fff0f2}
+  .lit .bridge .cable line{stroke:#f6c9b8}
+  .lit .bridge .cable circle{fill:#ffe8ee;filter:drop-shadow(0 0 5px #f4a9c0)}
+  .lit .bridge .deck-top{fill:#f3dfe6}
+  .lit .bridge .pier{fill:#5a3555}
+  .lit .bridge .zig{stroke:#c9a0c0}
+  .lantern{background:linear-gradient(#ffe0e6,#e5799b);box-shadow:0 0 14px rgba(244,140,175,.9)}
+  .ripple{fill:#b48aa8}
+  .lit .ripple{fill:#f4a9c0;opacity:.35}
+  .water{background:linear-gradient(#24081f,#12051a)}
+  .lit .water{background:linear-gradient(#2a0b26,#130618)}
+
+  @media(max-width:700px){.card{padding:8px;border-radius:22px}.card-in{border-radius:16px}}
+}
+@keyframes medal-rose{50%{box-shadow:0 0 0 4px rgba(246,201,184,.22),0 0 0 11px rgba(246,201,184,.1),
+  0 10px 34px rgba(244,169,192,.7),inset 0 -3px 6px rgba(120,20,60,.25)}}
