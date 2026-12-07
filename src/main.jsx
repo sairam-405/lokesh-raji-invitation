@@ -6,7 +6,9 @@ import "./styles.css";
 import { content } from "./content.js";
 
 // Colour theme from content.js ("rose" or "classic")
+// ("rose-light" builds on "rose", so it gets both classes)
 document.documentElement.classList.add(`theme-${content.theme}`);
+if (content.theme.startsWith("rose")) document.documentElement.classList.add("theme-rose");
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

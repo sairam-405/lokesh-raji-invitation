@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { content } from "../content.js";
 
 // Lamp-light colours follow the colour theme in content.js
-const ROSE = content.theme === "rose";
+const ROSE = content.theme.startsWith("rose");
 const CONE = ROSE ? "#ffd9cf" : "#ffe28a";
 const HALO = ROSE ? "#ffe8ee" : "#fff3b0";
 
@@ -82,7 +82,7 @@ export default function Bridge() {
   const dots = Array.from({ length: Math.ceil(W / 80) }, (_, i) => 40 + i * 80); // deck lights
 
   // train: shorter on phones; loops right after it leaves the screen
-  const coaches = W < 1000 ? 3 : 5;
+  const coaches = W < 600 ? 2 : W < 1000 ? 3 : 5;
   const len = coaches * 118 + 130; // coaches + engine
   const from = -(len + 120);
   const to = W + 20;

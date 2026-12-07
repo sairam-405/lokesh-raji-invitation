@@ -561,3 +561,69 @@ body{margin:0}
 .lit .bridge .dot{fill:#fff2c0;filter:drop-shadow(0 0 3px #ffd36b);transition-delay:var(--d,0s)}
 .theme-rose .bridge .dot{fill:#6e5470}
 .theme-rose .lit .bridge .dot{fill:#ffe8ee;filter:drop-shadow(0 0 3px #f4a9c0)}
+
+/* ===== v16: bigger bridge on phones ===== */
+@media(max-width:700px){.bridge{height:clamp(190px,28vh,250px)}}
+
+/* ---------- Theme: rose-light (lighter version of rose; overrides .theme-rose) ---------- */
+.theme-rose-light {
+  /* invite page: soft blush background */
+  .page{color:#5b1236;
+    background:
+      radial-gradient(60% 40% at 15% 8%,rgba(244,169,192,.35),transparent 70%),
+      radial-gradient(50% 35% at 90% 45%,rgba(200,160,230,.25),transparent 70%),
+      radial-gradient(60% 40% at 20% 92%,rgba(246,201,184,.35),transparent 70%),
+      linear-gradient(180deg,#fdf4f6 0%,#f9e6ec 50%,#f4dbe4 100%)}
+  .petal{opacity:.6}
+
+  /* card: brighter berry-rose jewel */
+  .card{--muted:#f6dbe6;
+    background:
+      radial-gradient(120% 60% at 50% 0%,rgba(255,200,220,.35),transparent 60%),
+      radial-gradient(80% 50% at 100% 100%,rgba(150,90,210,.25),transparent 70%),
+      linear-gradient(160deg,#9a2f60 0%,#b4467a 38%,#8e3772 72%,#6a2a64 100%);
+    box-shadow:0 30px 70px rgba(140,40,90,.3),0 0 0 1px rgba(246,201,184,.2),0 0 50px rgba(220,120,160,.25),
+      inset 0 1px 0 rgba(255,255,255,.4),inset 0 -20px 60px rgba(0,0,0,.15)}
+
+  /* white glass panels with wine text */
+  .scratch,.cell,.venue-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+    border:1px solid rgba(214,140,170,.4);
+    box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(140,40,90,.14)}
+  .sec .c-eyebrow,.venue-card .c-eyebrow{color:#a05578}
+  .sec h2{color:#5b1236}
+  .scratch .lbl{color:#a05578}
+  .scratch .time{background:linear-gradient(90deg,#8e2a58,#d06a92,#8e2a58);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .scratch .note{color:#5b1236}
+  .cell b{color:#8e2a58}
+  .cell span{color:#a05578}
+  .vc-title{color:#5b1236}
+  .vc-addr{color:#8a5a72}
+  .vc-times{color:#a8406e}
+
+  .btn,.btn.white{color:#8e2a58;border:1px solid rgba(168,64,110,.5);background:rgba(255,255,255,.7)}
+  .btn.solid,.btn.grad{color:#fff;border-color:transparent;
+    background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),linear-gradient(135deg,#d06a92,#b4467a 55%,#8e2a58);
+    box-shadow:0 8px 22px rgba(168,64,110,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+  .thanks{color:#5b1236}
+  .thanks-sub{color:#8a5a72}
+  .footer-names{background:linear-gradient(90deg,#8e2a58,#d06a92,#a8406e,#8e2a58);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .dock{background:rgba(255,255,255,.82);border:1px solid rgba(214,140,170,.45);box-shadow:0 10px 30px rgba(140,40,90,.18)}
+  .dock button{color:#8e2a58}
+  .dock .on{color:#fff;background:linear-gradient(135deg,#d06a92,#a8406e)}
+  .sound{background:rgba(255,255,255,.85);border-color:rgba(214,140,170,.6)}
+
+  /* welcome: still an evening scene, but softer and brighter */
+  .scene{background:
+    radial-gradient(70% 45% at 20% 15%,rgba(230,110,160,.28),transparent 70%),
+    radial-gradient(60% 40% at 85% 25%,rgba(160,110,220,.22),transparent 70%),
+    linear-gradient(#4a2244,#6a3058 60%,#3a1a3a)}
+  .scene.lit .photo{filter:sepia(.35) saturate(1.15) hue-rotate(-30deg) brightness(.9) contrast(1.02)}
+  .moon{background:#7a5a78}
+  .water{background:linear-gradient(#4a2244,#2e1430)}
+  .lit .water{background:linear-gradient(#5a2a50,#341838)}
+  .bridge .deck{fill:#5a2e52}
+  .bridge .pier{fill:#5e3459}
+  .lit .bridge .pier{fill:#7a4a72}
+}

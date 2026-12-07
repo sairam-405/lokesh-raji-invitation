@@ -11,7 +11,7 @@ export default function Scratch() {
     const { width: w, height: h } = c.getBoundingClientRect();
     c.width = w; c.height = h;
     const g = ctx.createLinearGradient(0, 0, w, h);
-    const rose = content.theme === "rose";
+    const rose = content.theme.startsWith("rose");
     (rose ? ["#e8a9a0", "#ffe3d6", "#f6c9b8", "#fff4ee", "#d98f9f"] : ["#c9a85c", "#f6e7a3", "#d4af37", "#fff6c4", "#b8892a"])
       .forEach((s, i) => g.addColorStop(i / 4, s));
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);

@@ -6,7 +6,7 @@ import { saveToCalendar } from "../utils/calendar.js";
 import { content } from "../content.js";
 
 // Blessing-shower palette: follows the colour theme in content.js
-const PETAL_COLORS = content.theme === "rose"
+const PETAL_COLORS = content.theme.startsWith("rose")
   ? [
       ["#ffd6e0", "#f48fb1"], // blush pink
       ["#ffe8dc", "#f6c9b8"], // champagne / rose-gold

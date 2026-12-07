@@ -1,9 +1,10 @@
 // Edit every piece of text, date, link and photo path here.
 export const content = {
   // COLOUR THEME — change this ONE word to switch the look of the whole site:
-  //   "rose"    = wine / plum with rose-gold (new glossy look)
-  //   "classic" = white & gold (original look)
-  theme: "rose",
+  //   "rose-light" = soft blush page, berry-rose card with rose-gold (lighter glossy look)
+  //   "rose"       = dark wine / plum with rose-gold
+  //   "classic"    = white & gold (original look)
+  theme: "rose-light",
 
   // Countdown timer target (ISO date-time with timezone). Change this ONE line to move the timer.
   countdown: { target: "2026-12-24T03:18:00+05:30" },
@@ -24,7 +25,7 @@ export const content = {
 
   invite: {
     blessing: "With the blessings of",
-    families: "All Our Beloved Families",
+    families: "All Our Beloved Families & Friends",
     invited: "✦ YOU ARE INVITED ✦",
     and: "AND",
     knot: "ARE TYING THE KNOT",
