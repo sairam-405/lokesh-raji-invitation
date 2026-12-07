@@ -1,8 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { content } from "../content.js";
+import { useContent } from "../i18n.jsx";
 
 export default function Dock() {
   const navigate = useNavigate();
+  const content = useContent();
   return (
     <nav className="dock">
       <button className="on">{content.dock.invite}</button>

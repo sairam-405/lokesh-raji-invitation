@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { content } from "../content.js";
+import { useContent } from "../i18n.jsx";
 
 export default function useCountdown(target) {
+  const content = useContent();
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { content } from "./content.js";
+import { LangTabs } from "./i18n.jsx";
 import Welcome from "./pages/Welcome.jsx";
 import Invite from "./pages/Invite.jsx";
 
@@ -64,6 +65,7 @@ function Layout() {
   return (
     <>
       <audio ref={audio} src={content.assets.music} loop preload="auto" />
+      <LangTabs />
       <button className="sound" onClick={toggle} aria-label={muted ? "Unmute music" : "Mute music"}>
         {muted ? "🔇" : "🔊"}
       </button>

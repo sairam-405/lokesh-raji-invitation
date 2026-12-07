@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./styles.css";
 import { content } from "./content.js";
+import { LangProvider } from "./i18n.jsx";
 
 // Colour theme from content.js ("rose" or "classic")
 // ("rose-light" builds on "rose", so it gets both classes)
@@ -13,7 +14,9 @@ if (content.theme.startsWith("rose")) document.documentElement.classList.add("th
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <LangProvider>
+        <App />
+      </LangProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

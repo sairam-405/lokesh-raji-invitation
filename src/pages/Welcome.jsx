@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Bridge, { Truss, Water } from "../components/Bridge.jsx";
 import { content } from "../content.js";
+import { useContent } from "../i18n.jsx";
 
 export default function Welcome() {
-  const w = content.welcome;
+  const w = useContent().welcome;
   const navigate = useNavigate();
   const [lit, setLit] = useState(false);
 

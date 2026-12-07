@@ -4,6 +4,7 @@ import Dock from "../components/Dock.jsx";
 import useCountdown from "../hooks/useCountdown.js";
 import { saveToCalendar } from "../utils/calendar.js";
 import { content } from "../content.js";
+import { useContent, useLang } from "../i18n.jsx";
 
 // Blessing-shower palette: follows the colour theme in content.js
 const PETAL_COLORS = content.theme.startsWith("rose")
@@ -116,7 +117,8 @@ function Couple({ photo, groom, bride }) {
 }
 
 export default function Invite() {
-  const c = content;
+  const c = useContent();
+  const { lang } = useLang();
   const i = c.invite;
   const count = useCountdown(new Date(c.countdown.target));
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -153,7 +155,7 @@ export default function Invite() {
   }, [shower]);
 
   const share = async () => {
-    const data = { title: c.thanks.share.title, text: c.thanks.share.text, url: window.location.origin + "/" };
+    const data = { title: c.thanks.share.title, text: c.thanks.share.text, url: window.location.origin + (lang === "te" ? "/?lang=te" : "/") };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(data.url);

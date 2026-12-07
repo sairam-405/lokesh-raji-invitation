@@ -882,3 +882,37 @@ body{margin:0}
 .theme-rose .couple{--cp-shade:42,10,36;--cp-acc:#f6c9b8;--cp-acc2:#fff4ee}
 .theme-rose-light .couple{--cp-shade:92,20,58;--cp-acc:#ffd3c4;--cp-acc2:#fff6f2}
 .theme-royal .couple{--cp-shade:10,22,62;--cp-acc:#f3d58a;--cp-acc2:#fff6c4}
+
+/* ===== v21: English / Telugu ===== */
+/* Telugu letters: the site's own font names get a Telugu face (only these code points),
+   so every heading and label switches by itself. Files load only when Telugu is on screen.
+   Small text (Mandali) is scaled up a little: Telugu reads smaller than English at the same size. */
+@font-face{font-family:'Great Vibes';src:url(/fonts/ramaraja-telugu.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:'Cormorant Garamond';src:url(/fonts/ramaraja-telugu.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:'Cormorant Garamond';src:url(/fonts/ramaraja-telugu.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:'Montserrat';src:url(/fonts/mandali-telugu.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:118%;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+
+/* language tabs, top centre */
+.lang{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;
+  border-radius:999px;background:var(--lg-bg,rgba(255,253,248,.92));border:1px solid var(--lg-bd,rgba(212,175,55,.7));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lang button{border:0;cursor:pointer;background:none;border-radius:999px;padding:7px 16px;
+  font:500 13px/1.2 'Montserrat',sans-serif;letter-spacing:.04em;color:var(--lg-fg,#7b5a22);white-space:nowrap}
+.lang button.on{color:var(--lg-on-fg,#fff);background:var(--lg-on-bg,linear-gradient(135deg,#9c7838,#c4a05c))}
+.theme-rose .lang{--lg-bg:rgba(42,10,36,.75);--lg-bd:rgba(246,201,184,.6);--lg-fg:#f6c9b8;--lg-on-fg:#4a0f2c;--lg-on-bg:linear-gradient(135deg,#f6c9b8,#f4a9c0)}
+.theme-rose-light .lang{--lg-bg:rgba(255,255,255,.85);--lg-bd:rgba(214,140,170,.6);--lg-fg:#8e2a58;--lg-on-fg:#fff;--lg-on-bg:linear-gradient(135deg,#d06a92,#a8406e)}
+.theme-royal .lang{--lg-bg:rgba(16,32,78,.78);--lg-bd:rgba(243,213,138,.6);--lg-fg:#f3d58a;--lg-on-fg:#0f1f4d;--lg-on-bg:linear-gradient(135deg,#f3d58a,#e0b85a)}
+/* room for the tabs above the card */
+.page{padding-top:76px}
+@media(max-width:700px){.page{padding-top:72px}.lang button{padding:7px 14px;font-size:12.5px}}
+
+/* Telugu: no wide letter-spacing (it pulls Telugu letters apart), taller lines for vowel signs */
+.lang-te body *{letter-spacing:normal!important}
+.lang-te .welcome,.lang-te .names,.lang-te .card .big,.lang-te .cp-name,.lang-te .vc-title,
+.lang-te .date,.lang-te .vname,.lang-te .scratch .time,.lang-te .thanks,.lang-te .footer-names{line-height:1.5}
+.lang-te .names{font-size:clamp(36px,2.6vw + 24px,66px)}
+.lang-te .card .big{font-size:clamp(44px,2.8vw + 30px,72px)}
+@media(max-width:700px){.lang-te .card .big{font-size:46px}}
+.lang-te .welcome{font-size:clamp(28px,1.8vw + 20px,46px)}
+.lang-te .scratch .time{font-size:clamp(26px,1vw + 22px,34px)}
+.lang-te .footer-names{text-transform:none}
