@@ -29,6 +29,32 @@ function Layout() {
     return stop;
   }, []);
 
+  // Pause when the tab is switched, the browser is minimised, the phone is locked
+  // or the user goes to another app; resume when they come back (only if it was playing).
+  useEffect(() => {
+    const a = audio.current;
+    let wasPlaying = false;
+    const resumeOnTap = () => a.play().catch(() => {});
+    const onVisibility = () => {
+      if (document.hidden) {
+        wasPlaying = !a.paused;
+        a.pause();
+      } else if (wasPlaying) {
+        wasPlaying = false;
+        // some phones block play() here; then resume on the next tap
+        a.play().catch(() => window.addEventListener("pointerdown", resumeOnTap, { once: true }));
+      }
+    };
+    const onPageHide = () => { if (!a.paused) wasPlaying = true; a.pause(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pointerdown", resumeOnTap);
+    };
+  }, []);
+
   const toggle = (e) => {
     e.stopPropagation();
     setMuted((m) => !m);
