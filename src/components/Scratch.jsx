@@ -9,17 +9,34 @@ export default function Scratch() {
     const c = ref.current;
     const ctx = c.getContext("2d");
     const { width: w, height: h } = c.getBoundingClientRect();
-    c.width = w; c.height = h;
-    const g = ctx.createLinearGradient(0, 0, w, h);
+    // draw at the screen's pixel density so the text is sharp on phones
+    const dpr = window.devicePixelRatio || 1;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.scale(dpr, dpr);
     const rose = content.theme.startsWith("rose");
-    (rose ? ["#e8a9a0", "#ffe3d6", "#f6c9b8", "#fff4ee", "#d98f9f"] : ["#c9a85c", "#f6e7a3", "#d4af37", "#fff6c4", "#b8892a"])
-      .forEach((s, i) => g.addColorStop(i / 4, s));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = rose ? "#5b1236" : "#2a2622"; ctx.textAlign = "center";
-    ctx.font = "600 17px Montserrat, sans-serif";
-    ctx.fillText(content.reveal.cover, w / 2, h / 2 - 2);
-    ctx.font = "13px Montserrat, sans-serif";
-    ctx.fillText(content.reveal.hint, w / 2, h / 2 + 22);
+    let scratched = false;
+
+    const drawCover = () => {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      (rose ? ["#e8a9a0", "#ffe3d6", "#f6c9b8", "#fff4ee", "#d98f9f"] : ["#c9a85c", "#f6e7a3", "#d4af37", "#fff6c4", "#b8892a"])
+        .forEach((s, i) => g.addColorStop(i / 4, s));
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = rose ? "#5b1236" : "#2a2622"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      // big, readable text that fits the card width
+      let big = Math.round(Math.min(28, Math.max(20, w * 0.066)));
+      ctx.font = `700 ${big}px Montserrat, sans-serif`;
+      while (ctx.measureText(content.reveal.cover).width > w - 28 && big > 14) {
+        big -= 1; ctx.font = `700 ${big}px Montserrat, sans-serif`;
+      }
+      ctx.fillText(content.reveal.cover, w / 2, h / 2 - big * 0.55);
+      const small = Math.round(Math.min(18, Math.max(15, w * 0.044)));
+      ctx.font = `500 ${small}px Montserrat, sans-serif`;
+      ctx.fillText(content.reveal.hint, w / 2, h / 2 + big * 0.85);
+    };
+    drawCover();
+    // redraw once the web font has loaded (unless the guest already started scratching)
+    document.fonts?.ready.then(() => { if (!scratched) drawCover(); });
 
     let down = false;
     const erase = (e) => {
@@ -36,7 +53,7 @@ export default function Scratch() {
       for (let i = 3; i < d.length; i += 16) if (d[i] === 0) clear++;
       if (clear / (d.length / 16) > 0.45) setDone(true);
     };
-    const pd = (e) => { down = true; erase(e); };
+    const pd = (e) => { down = true; scratched = true; erase(e); };
     const pu = () => { if (down) { down = false; check(); } };
     c.addEventListener("pointerdown", pd);
     c.addEventListener("pointermove", erase);

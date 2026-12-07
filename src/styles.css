@@ -386,9 +386,9 @@ body{margin:0}
     background:
       radial-gradient(120% 60% at 50% 0%,rgba(255,170,200,.22),transparent 60%),
       radial-gradient(80% 50% at 100% 100%,rgba(120,60,200,.28),transparent 70%),
-      linear-gradient(160deg,#4a0f2c 0%,#6b1640 38%,#3b0d3d 72%,#1f0a2e 100%);
+      linear-gradient(160deg,#6e1d48 0%,#8c2a5a 38%,#63235e 72%,#46194e 100%);
     border:1px solid rgba(255,255,255,.18);
-    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(246,201,184,.12),0 0 60px rgba(194,24,91,.18),
+    box-shadow:0 30px 80px rgba(20,0,20,.4),0 0 0 1px rgba(246,201,184,.16),0 0 60px rgba(214,60,130,.22),
       inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 60px rgba(0,0,0,.25);
     color:var(--blush)}
   .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -452,17 +452,17 @@ body{margin:0}
   /* --- rest of the invite page --- */
   .page{color:#f3d3de;
     background:
-      radial-gradient(60% 40% at 15% 10%,rgba(194,24,91,.22),transparent 70%),
-      radial-gradient(50% 35% at 90% 45%,rgba(120,60,200,.18),transparent 70%),
-      radial-gradient(60% 40% at 20% 90%,rgba(246,201,184,.10),transparent 70%),
-      linear-gradient(180deg,#1d0718 0%,#2a0a24 45%,#1a0820 100%)}
+      radial-gradient(60% 40% at 15% 10%,rgba(214,60,130,.28),transparent 70%),
+      radial-gradient(50% 35% at 90% 45%,rgba(140,80,210,.22),transparent 70%),
+      radial-gradient(60% 40% at 20% 90%,rgba(246,201,184,.14),transparent 70%),
+      linear-gradient(180deg,#3c1436 0%,#4c1a44 45%,#3a1538 100%)}
   .petal{opacity:.35;background:linear-gradient(135deg,#ffd6e0,#f4a6bf)}
   .shower .pt{box-shadow:inset -2px -2px 4px rgba(0,0,0,.12),0 2px 6px rgba(140,30,80,.25)}
   .shower svg{filter:drop-shadow(0 2px 4px rgba(140,30,80,.3))}
 
   .scratch,.cell,.venue-card{
-    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
-    border:1px solid rgba(246,201,184,.28);
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+    border:1px solid rgba(246,201,184,.32);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(0,0,0,.35)}
   .sec .c-eyebrow,.venue-card .c-eyebrow{color:#d9a9bd}
@@ -489,23 +489,23 @@ body{margin:0}
   .thanks-sub{color:#d9a9bd}
   .footer-names{background:linear-gradient(90deg,#f6c9b8,#fff4ee,#f4a9c0,#f6c9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  .dock{background:rgba(42,10,36,.72);border:1px solid rgba(246,201,184,.3);
+  .dock{background:rgba(74,26,66,.75);border:1px solid rgba(246,201,184,.3);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .dock button{color:#f6c9b8}
   .dock .on{color:#4a0f2c;background:linear-gradient(135deg,#f6c9b8,#f4a9c0)}
-  .sound{background:rgba(42,10,36,.75);border-color:rgba(246,201,184,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sound{background:rgba(74,26,66,.78);border-color:rgba(246,201,184,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
   /* --- welcome screen (colours only; animations unchanged) --- */
   .scene{background:
     radial-gradient(70% 45% at 20% 15%,rgba(194,24,91,.18),transparent 70%),
     radial-gradient(60% 40% at 85% 25%,rgba(120,60,200,.16),transparent 70%),
-    linear-gradient(#1d0718,#2a0a24 60%,#14061a)}
-  .scene.lit .photo{filter:sepia(.4) saturate(1.15) hue-rotate(-30deg) brightness(.68) contrast(1.05)}
+    linear-gradient(#36122f,#4a1a42 60%,#2a0e2a)}
+  .scene.lit .photo{filter:sepia(.4) saturate(1.15) hue-rotate(-30deg) brightness(.8) contrast(1.04)}
   .glow{background:radial-gradient(ellipse at 50% 75%,rgba(244,169,192,.5),rgba(110,25,70,.38) 55%,transparent 80%)}
   .moon{background:#4a3048}
   .scene.lit .moon{background:#fff0ee;box-shadow:0 0 50px 12px rgba(255,200,215,.45)}
   .star{background:#f3d3de}
-  .pill{background:rgba(42,10,36,.6);border:1px solid rgba(246,201,184,.45);color:#f6c9b8;
+  .pill{background:rgba(74,26,66,.6);border:1px solid rgba(246,201,184,.45);color:#f6c9b8;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
   .welcome{color:#ffe3d6}
   .sub{color:#f3d3de}
@@ -544,8 +544,8 @@ body{margin:0}
   .lantern{background:linear-gradient(#ffe0e6,#e5799b);box-shadow:0 0 14px rgba(244,140,175,.9)}
   .ripple{fill:#b48aa8}
   .lit .ripple{fill:#f4a9c0;opacity:.35}
-  .water{background:linear-gradient(#24081f,#12051a)}
-  .lit .water{background:linear-gradient(#2a0b26,#130618)}
+  .water{background:linear-gradient(#36122f,#200b24)}
+  .lit .water{background:linear-gradient(#44173c,#260e2a)}
 
   @media(max-width:700px){.card{padding:8px;border-radius:22px}.card-in{border-radius:16px}}
 }
@@ -626,4 +626,12 @@ body{margin:0}
   .bridge .deck{fill:#5a2e52}
   .bridge .pier{fill:#5e3459}
   .lit .bridge .pier{fill:#7a4a72}
+}
+
+/* ===== v17: bigger scratch-card text on phones ===== */
+@media(max-width:700px){
+  .scratch{height:180px}
+  .scratch .lbl{font-size:14px}
+  .scratch .time{font-size:40px}
+  .scratch .note{font-size:15px}
 }
