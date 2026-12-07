@@ -22,7 +22,7 @@ export default function Scratch() {
         .forEach((s, i) => g.addColorStop(i / 4, s));
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = rose ? "#5b1236" : "#2a2622"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = rose ? "#5b1236" : content.theme === "royal" ? "#0f1f4d" : "#2a2622"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       // big, readable text that fits the card width
       let big = Math.round(Math.min(28, Math.max(20, w * 0.066)));
       ctx.font = `700 ${big}px Montserrat, sans-serif`;

@@ -14,6 +14,14 @@ const PETAL_COLORS = content.theme.startsWith("rose")
       ["#f4b6c8", "#8e1b4f"], // wine
       ["#fff0f4", "#f3c6d3"], // pale pink
     ]
+  : content.theme === "royal"
+  ? [
+      ["#fff6d8", "#e8c868"], // light gold
+      ["#f3d9a4", "#d4af37"], // gold
+      ["#e8f0ff", "#9db8f0"], // pale blue
+      ["#ffffff", "#dfe7fa"], // white
+      ["#cfdcff", "#6f8fd8"], // royal blue
+    ]
   : [
       ["#fff6d8", "#e8c868"], // light gold
       ["#f3d9a4", "#d4af37"], // gold

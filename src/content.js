@@ -3,8 +3,9 @@ export const content = {
   // COLOUR THEME — change this ONE word to switch the look of the whole site:
   //   "rose-light" = soft blush page, berry-rose card with rose-gold (lighter glossy look)
   //   "rose"       = wine / plum with rose-gold (softened dark look)
+  //   "royal"      = deep sapphire blue with gold (royal look)
   //   "classic"    = white & gold (original look)
-  theme: "rose",
+  theme: "royal",
 
   // Countdown timer target (ISO date-time with timezone). Change this ONE line to move the timer.
   countdown: { target: "2026-12-24T03:18:00+05:30" },
